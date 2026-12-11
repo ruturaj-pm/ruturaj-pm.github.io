@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reconciliation from zero to pilot in 90 days | Ruturaj Sahasrabudhe</title>
+<meta name="description" content="Case study: sole product owner of a money-in build for a pre-launch digital insurer. Banking integration, receipting and two-way and three-way reconciliation in 90 days.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1726'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<nav id="nav"><div class="in">
+  <a class="brand" href="../index.html">Ruturaj Sahasrabudhe</a>
+  <div class="links">
+    <a href="../index.html#work">Work</a>
+    <a class="hide-sm" href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#journey">Journey</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="cv" href="../Ruturaj_Sahasrabudhe_CV.pdf">CV</a>
+  </div>
+</div></nav>
+
+<header class="cstop">
+  <canvas data-rails data-density="22000" data-pulses="7" aria-hidden="true"></canvas>
+  <div class="wrap in">
+    <a class="back" href="../index.html#work">&larr; All case studies</a>
+    <div class="eyebrow">Case study 03 &middot; NeoSOFT</div>
+    <h1>Reconciliation from zero to pilot in 90 days</h1>
+    <p class="lede">A pre-launch digital insurer needed its money-in stack built from nothing: banking integration, receipting, and two-way and three-way reconciliation. Sole product owner, discovery to pilot, in a fixed 90-day window.</p>
+    <div class="meta">
+      <div><div class="k">My role</div><div class="v">Sole product owner on the engagement. Discovery to pilot.</div></div>
+      <div><div class="k">Timeline</div><div class="v">Dec 2025 to Mar 2026, 90 days to pilot</div></div>
+      <div><div class="k">Team</div><div class="v">Client stakeholders, delivery engineering, and the banking and gateway partners I selected.</div></div>
+      <div><div class="k">Where</div><div class="v">NeoSOFT, for a pre-launch digital general insurer</div></div>
+    </div>
+  </div>
+</header>
+
+<article class="cs">
+<div class="csbody">
+
+  <h2>Context</h2>
+  <p>A greenfield insurer preparing to enter the market needed its money-in stack built from scratch. Premium collection across online and offline channels, receipting, and reconciliation behind both. No existing operations team, no legacy system to inherit, and a fixed 90-day window to a working pilot.</p>
+  <p>I was the only product person on the engagement, brought in for payments and reconciliation depth. That meant discovery, partner selection, flow design, specifications and delivery sequencing were all mine, and the clock started on day one.</p>
+
+  <h2>The problem</h2>
+  <p>For an insurer, reconciliation is not a back-office report. It is the trust layer. A premium that cannot be matched to a bank credit is a policy that should not exist yet. Get it wrong and the insurer is either issuing cover it has not been paid for, or holding money it cannot account for.</p>
+  <p>The build had to handle two structurally different money paths from the first week:</p>
+  <ul>
+    <li><strong>Offline premium</strong>, through cheque, cash or direct bank transfer. No payment gateway in the loop, so receipting data has to reconcile directly against bank data. A two-way match.</li>
+    <li><strong>Online premium</strong>, through a payment gateway. Three records of the same truth: the receipting tool, the gateway, and the bank. A three-way match.</li>
+  </ul>
+  <p>Both paths had to work at launch, because an insurer does not get to choose how its first customer pays.</p>
+
+  <h2>Why it mattered</h2>
+  <p>A general insurer at launch has no operational slack. There is no reconciliation team to absorb a messy process and no history to fall back on when a match fails. Whatever the system does on day one becomes the operating model, and every unmatched premium is a customer service problem, an audit finding and a reason for the finance team to distrust the product.</p>
+
+  <h2>Business goal</h2>
+  <p>A working pilot, ahead of the client's own launch, in which every premium collected can be matched to a bank credit and approved for policy issuance, online and offline, without a human chasing it.</p>
+
+  <h2>What I found</h2>
+  <p>The interesting finding was not about matching logic. It was about where the decision sits.</p>
+  <p>In most builds, reconciliation runs after the fact: issue the policy, then chase the money. That order is a design choice, and it is the wrong one, because it turns a control into a cleanup task. The alternative is to put reconciliation in front of issuance. Nothing gets approved until it has matched. That inverts the flow, and it changes what the whole system is for.</p>
+
+  <div class="pull">
+    <div class="n">Reconcile, then issue</div>
+    <div class="l">Receipts match before policy issuance, so leakage is designed out instead of detected later.</div>
+  </div>
+
+  <h2>The challenge</h2>
+  <p>Ninety days, one product owner, no existing system, and two money paths with different numbers of records to agree. Every hour spent on integration lead time came straight out of design and delivery. The sequencing was the product decision.</p>
+
+  <h2>Process</h2>
+  <p>I ran discovery against the client's actual operating model rather than a generic insurer template: who collects, who receipts, who approves, and where the bank statement lands. From that I fixed the two match designs, then chose the banking partner and the primary payment gateway, because in a 90-day build the vendor choice <em>is</em> the architecture.</p>
+  <p>From there it was specification and sequencing: partner specifications, integration order, the receipting tool's rules, and the approval gate that holds a premium back until it reconciles.</p>
+
+  <h2>Principles</h2>
+  <ul>
+    <li><strong>Only reconciled values get approved.</strong> The control is a gate, not a report.</li>
+    <li><strong>Design for the operator, not the auditor.</strong> The auditor is served if the operator's flow is right.</li>
+    <li><strong>Vendor choice is architecture.</strong> In a fixed window, a partner's integration reality sets the schedule.</li>
+    <li><strong>No dead ends.</strong> Every unmatched item needs a route to resolution, or the exception queue becomes the process.</li>
+  </ul>
+
+  <h2>The solution</h2>
+  <p>A money-in stack with banking integration, in-house receipting, and both reconciliation designs running from the same approval gate. Offline premiums match receipting data against bank data. Online premiums match receipting, gateway and bank records against each other. Only fully reconciled values move forward to policy issuance.</p>
+
+  <h2>Key decisions</h2>
+  <div class="decision">
+    <h3>Build the matching engine in-house, not through a recon vendor</h3>
+    <p>A vendor would have added integration lead time the 90-day window could not absorb, and would have put an external dependency on the insurer's most trust-critical flow. Building it in-house kept the schedule and kept the control inside the product.</p>
+  </div>
+  <div class="decision">
+    <h3>Reconcile before issuance, not after</h3>
+    <p>This is the decision the whole build hangs on. Moving the match in front of policy issuance turns reconciliation from a cleanup task into a control, and it means the operating team never sees a policy that is not backed by money.</p>
+  </div>
+  <div class="decision">
+    <h3>Select the banking partner and gateway as part of product scope</h3>
+    <p>I owned partner specifications and integration sequencing, which is not always the PM's job. In a 90-day build it has to be, because the partner's API reality determines what can be designed at all.</p>
+  </div>
+
+  <h2>Impact</h2>
+  <div class="impact">
+    <div><div class="n">90 days</div><div class="l">Zero to working pilot, discovery to delivery</div></div>
+    <div><div class="n">2-way &amp; 3-way</div><div class="l">Both reconciliation designs live from launch</div></div>
+    <div><div class="n">Ahead of launch</div><div class="l">Pilot shipped before the client's own market launch</div></div>
+  </div>
+  <p>The tool shipped into pilot before I rolled off, and the insurer's formal market launch followed about two months later.</p>
+
+  <div class="csnote"><strong>What I can't put a number on.</strong> This was a pre-launch build, so there are no live-volume metrics to claim and I am not inventing any. The client is not named, for confidentiality. The value of the project is the reconciliation design and the delivery ownership, not scale.</div>
+
+  <h2>Key takeaways</h2>
+  <ul class="takeaways">
+    <li>Where a control sits in a flow matters more than how good the control is. Front of the flow beats end of the month.</li>
+    <li>In a fixed-window build, the partner decision is the architecture decision. Choose it as carefully as the design.</li>
+    <li>Being the only product person on an engagement means the sequencing is the product. Say what ships in which order, and defend it.</li>
+  </ul>
+
+</div>
+</article>
+
+<div class="csnav csend">
+  <a href="biller-analytics.html">&larr; Biller analytics</a>
+  <a class="primary" href="merchant-reporting.html">Next: 9 hours to 1.5 &rarr;</a>
+</div>
+
+<footer class="wrap">
+  Ruturaj Sahasrabudhe &middot; Mumbai, India<br>
+  All client and platform material on this site is public, aggregate, or synthetic.
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

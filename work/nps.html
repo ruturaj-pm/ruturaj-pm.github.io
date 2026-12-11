@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The National Pension System on Bharat Connect | Ruturaj Sahasrabudhe</title>
+<meta name="description" content="Case study: launching the National Pension System as the first investment-cum-savings category on Bharat Connect, with a 5-click contribution flow under PFRDA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1726'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<nav id="nav"><div class="in">
+  <a class="brand" href="../index.html">Ruturaj Sahasrabudhe</a>
+  <div class="links">
+    <a href="../index.html#work">Work</a>
+    <a class="hide-sm" href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#journey">Journey</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="cv" href="../Ruturaj_Sahasrabudhe_CV.pdf">CV</a>
+  </div>
+</div></nav>
+
+<header class="cstop">
+  <canvas data-rails data-density="22000" data-pulses="7" aria-hidden="true"></canvas>
+  <div class="wrap in">
+    <a class="back" href="../index.html#work">&larr; All case studies</a>
+    <div class="eyebrow">Case study 01 &middot; NPCI Bharat Billpay</div>
+    <h1>The National Pension System on Bharat Connect</h1>
+    <p class="lede">The first investment-cum-savings category on India's bill-payment network: a 5-click contribution flow, launched under PFRDA for a subscriber base of over 1.5 crore.</p>
+    <div class="meta">
+      <div><div class="k">My role</div><div class="v">Category Manager. Sole PM for the category.</div></div>
+      <div><div class="k">Timeline</div><div class="v">Worked 2022 to 2025 at NBBL. Category went live Oct 2024.</div></div>
+      <div><div class="k">Team</div><div class="v">Platform engineering, three recordkeeping agencies, the trustee bank, the technology service provider and front-end app partners.</div></div>
+      <div><div class="k">Where</div><div class="v">NPCI Bharat Billpay, Mumbai. Regulator: PFRDA.</div></div>
+    </div>
+  </div>
+</header>
+
+<article class="cs">
+<div class="csbody">
+
+  <h2>Context</h2>
+  <p>Bharat Connect, then Bharat BillPay, is India's interoperable bill-payments network. More than 20,000 billers across 30 categories collect through one central platform that sits between customer-side and biller-side operating units. By the time I joined, the network was deep in utilities, telecom, insurance and lending, and every one of those categories had the same shape: a fixed amount, due by a date, paid by whoever owes it.</p>
+  <p>The National Pension System does not have that shape. A contribution is a saver putting money into their own retirement account, month after month, for decades. It is an investment, not a bill, and the network had never carried one.</p>
+
+  <h2>The problem</h2>
+  <p>Two things stood between a subscriber and a contribution.</p>
+  <p><strong>The account number.</strong> An NPS account is identified by a 12-digit Permanent Retirement Account Number, the PRAN. Every contribution journey began by asking someone to recall it. Nobody memorises a 12-digit number they use once a month, so the first step of the flow was the step most likely to lose the person.</p>
+  <p><strong>The number of parties.</strong> Three recordkeeping agencies hold the accounts. A trustee bank holds the money. The technology service provider runs the platform underneath. And the subscribers themselves are inside front-end apps that each had to build their own way in. A contribution on a shared network has to satisfy all of them at the same moment, or it is not a network category at all, it is three separate integrations that happen to share a logo.</p>
+
+  <h2>Why it mattered</h2>
+  <p>Pension money is recurring and it is patient. A saver who has to relearn a flow every month, or keep a 12-digit number somewhere safe, is a saver who eventually stops contributing. That is not a conversion problem, it is a retirement problem, and it compounds.</p>
+  <p>For the network it was a different kind of first. Every category before this one moved money out of a customer's account to settle a debt. This one moved money into an asset the customer owns. If a bill payment fails, someone gets a late fee. If a pension contribution fails, someone loses a month of compounding, and the platform that carried it has to explain why.</p>
+
+  <h2>Business goal</h2>
+  <p>Open a new category on the network with a contribution flow simple enough that a subscriber can repeat it without thinking, and compliant enough to clear PFRDA, the pension regulator.</p>
+
+  <h2>The insight I designed against</h2>
+  <p>The PRAN was the whole problem in one field. Everything else in a contribution, the amount, the scheme choice, the payment rail, is ordinary. The number was the part that made the flow feel like paperwork instead of banking.</p>
+  <p>So the design question stopped being "how do we make the PRAN step clearer" and became "why is the subscriber the one who has to supply it". A mobile number is already linked to a PRAN at registration, and every subscriber has their phone in their hand. If the network can authenticate on the mobile number and resolve the PRAN behind it, the hardest step in the flow stops existing.</p>
+
+  <div class="pull">
+    <div class="n">5 clicks</div>
+    <div class="l">From opening the app to a confirmed contribution, with the PRAN resolved behind a mobile-number check.</div>
+  </div>
+
+  <h2>The challenge</h2>
+  <p>Design one flow that works for a first-time subscriber and a monthly one, that every front-end app can surface the same way, and that three recordkeeping agencies can each honour with their own systems. Three organisations, one behaviour. That is the real design constraint on a network product, and it is not a screen design problem.</p>
+
+  <h2>Process</h2>
+  <p>I mapped the contribution journey once, end to end, as the network would see it, and used that single map as the contract with everyone else. The recordkeeping agencies validated the account resolution path against their own systems. The trustee bank validated the settlement leg. The technology service provider built against the map. The front-end app partners were brought in as the real product surface, because the flow only exists where the subscriber is standing.</p>
+  <p>PFRDA sat over all of it. Compliance was not a review at the end, it was a set of constraints on the design from the first version of the map.</p>
+
+  <h2>Principles</h2>
+  <ul>
+    <li><strong>The subscriber should never need to know their own account number.</strong> Identity should be something they already carry.</li>
+    <li><strong>One flow for every app.</strong> On a network, consistency is the product. A contribution that behaves differently in two apps is a support ticket waiting to happen.</li>
+    <li><strong>Compliance is a design input.</strong> The regulatory constraints were in the first draft, not added to the last one.</li>
+  </ul>
+
+  <h2>The solution</h2>
+  <p>A contribution flow that resolves the PRAN behind a mobile-number-linked authentication, replacing 12-digit memorisation, and gets a saver from app to confirmed contribution in five clicks. It shipped as the first investment-cum-savings category on Bharat Connect, launched in October 2024, with all three recordkeeping agencies and the trustee bank on the same flow.</p>
+
+  <h2>Key decisions</h2>
+  <div class="decision">
+    <h3>Authenticate on the mobile number, not the PRAN</h3>
+    <p>The obvious version of this feature makes the PRAN field easier to read. The better version removes it. Linking authentication to a mobile number the subscriber already has, and resolving the PRAN from it, cut the flow's hardest step instead of polishing it.</p>
+  </div>
+  <div class="decision">
+    <h3>Build a category, not three integrations</h3>
+    <p>Each recordkeeping agency could have shipped its own journey and the network would have had three products with one brand. Treating it as one category meant one flow definition, agreed once, that every agency and every app implements. More work up front, and the only version that scales to a fourth agency later.</p>
+  </div>
+  <div class="decision">
+    <h3>Treat the front-end apps as the product</h3>
+    <p>The subscriber never sees the network. They see whichever app they already use. Bringing the app partners into the flow design, rather than handing them a specification afterwards, is what made five clicks achievable rather than five clicks plus whatever each app added on top.</p>
+  </div>
+
+  <h2>Impact</h2>
+  <div class="impact">
+    <div><div class="n">Oct 2024</div><div class="l">Category launched on Bharat Connect</div></div>
+    <div><div class="n">1.5 crore+</div><div class="l">NPS subscribers the category was built for</div></div>
+    <div><div class="n">5 clicks</div><div class="l">Contribution flow, PRAN resolved behind the mobile number</div></div>
+  </div>
+  <p>It was the first investment-cum-savings category in the network's history, which meant the first time the platform carried an asset rather than a bill.</p>
+
+  <div class="csnote"><strong>What I can't put a number on.</strong> Contribution volumes and activation since launch sit inside NBBL and PFRDA reporting, and I have not published them here. I also do not have a before-and-after measurement of drop-off in the contribution journey, so I am not claiming one. The 5-click count is the designed flow length.</div>
+
+  <h2>Key takeaways</h2>
+  <ul class="takeaways">
+    <li>When a field is the reason a flow fails, the fix is usually to delete the field, not to redesign it.</li>
+    <li>On a shared network, the design work is the agreement between parties. The screens are downstream of it.</li>
+    <li>Regulated money moves at the speed of the slowest validator. Bring the regulator into the design early and the review stops being a surprise.</li>
+  </ul>
+
+</div>
+</article>
+
+<div class="csnav csend">
+  <a href="../index.html#work">&larr; All case studies</a>
+  <a class="primary" href="biller-analytics.html">Next: analytics for 20,000+ billers &rarr;</a>
+</div>
+
+<footer class="wrap">
+  Ruturaj Sahasrabudhe &middot; Mumbai, India<br>
+  All client and platform material on this site is public, aggregate, or synthetic.
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-serve analytics for 20,000+ billers | Ruturaj Sahasrabudhe</title>
+<meta name="description" content="Case study: designing Bharat Connect's first biller-facing analytics product for 20,000+ billers across 30 categories, and the metric split that drove 150x adoption in 12 months.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1726'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<nav id="nav"><div class="in">
+  <a class="brand" href="../index.html">Ruturaj Sahasrabudhe</a>
+  <div class="links">
+    <a href="../index.html#work">Work</a>
+    <a class="hide-sm" href="../index.html#about">About</a>
+    <a class="hide-sm" href="../index.html#journey">Journey</a>
+    <a href="../index.html#contact">Contact</a>
+    <a class="cv" href="../Ruturaj_Sahasrabudhe_CV.pdf">CV</a>
+  </div>
+</div></nav>
+
+<header class="cstop">
+  <canvas data-rails data-density="22000" data-pulses="7" aria-hidden="true"></canvas>
+  <div class="wrap in">
+    <a class="back" href="../index.html#work">&larr; All case studies</a>
+    <div class="eyebrow">Case study 02 &middot; NPCI Bharat Billpay</div>
+    <h1>Self-serve analytics for 20,000+ billers</h1>
+    <p class="lede">The first biller-facing analytics surface on India's interoperable bill-payments network, and the metric split that made it useful instead of decorative. Report downloads grew 150x in twelve months.</p>
+    <div class="meta">
+      <div><div class="k">My role</div><div class="v">Product owner. Designed and launched the product.</div></div>
+      <div><div class="k">Timeline</div><div class="v">Within my 2022 to 2025 tenure at NBBL.</div></div>
+      <div><div class="k">Team</div><div class="v">NBBL platform and product teams, working across the network's customer-side and biller-side operating units.</div></div>
+      <div><div class="k">Where</div><div class="v">NPCI Bharat Billpay, Mumbai</div></div>
+    </div>
+  </div>
+</header>
+
+<article class="cs">
+<div class="csbody">
+
+  <h2>Context</h2>
+  <p>Bharat Connect is India's interoperable bill-payments network: 20,000+ billers across 30 categories, collecting through a central platform that sits between customer-side and biller-side operating units. The billers are electricity boards, telecom operators, insurers, lenders and universities. Some are state utilities with a hundred-year-old back office. Some are fintech-native lenders with a data team.</p>
+  <p>None of them could see their own numbers. A biller's operations team could not check its transaction volumes, its decline patterns or its complaint load on the network without asking someone at the network to pull it for them.</p>
+
+  <h2>The problem</h2>
+  <p>The hard part was never building charts. It was choosing metrics that drive action across 30 categories of wildly different sophistication. A state utility and a fintech-native lender cannot be judged on the same baseline, and a dashboard built on one baseline would be opened once and never again.</p>
+  <p>The status quo was worse than nothing: a central team fielding report requests from 20,000 billers. That does not scale, and the delay between a biller noticing a problem and a biller being able to see it was measured in days.</p>
+
+  <h2>Why it mattered</h2>
+  <p>A biller's collections are the network's revenue. When a biller cannot see why transactions are failing, every failure looks like the platform's fault, and the network spends its relationship capital explaining itself. Visibility is not a reporting nicety here. It decides who fixes what, and how fast.</p>
+
+  <h2>Business goal</h2>
+  <p>Give every biller a self-serve view of their own performance on the network, in a form their own operations team could act on without a call with us.</p>
+
+  <h2>What I found</h2>
+  <p>The one distinction that mattered was not in the charts. It was in the declines.</p>
+  <p>A failed transaction on the network has two very different owners. <strong>Technical declines</strong>, gateway failures, timeouts, connectivity, are the platform side's job to fix. <strong>Business declines</strong>, validation failures, fetch mismatches, customer-side issues, belong to the biller's own funnel. Reporting a single decline rate lumps them together and hands every biller a number they cannot act on, and every conversation starts with an argument about whose fault it is.</p>
+
+  <div class="pull">
+    <div class="n">One metric, split in two</div>
+    <div class="l">Technical declines route to the platform. Business declines route to the biller. The split is what turns a report into a routing mechanism.</div>
+  </div>
+
+  <h2>The challenge</h2>
+  <p>Design a metric set that survives 30 categories, so that a state electricity board and a consumer lender each see something true about themselves and something fair to compare against. And do it without turning the product into a wall of numbers that only the most sophisticated billers can read.</p>
+
+  <h2>Process</h2>
+  <p>I started from the questions a biller could not answer without asking the network, and worked backwards to the smallest set of measures that answered them. Five measures shipped: transaction volume, collections value, technical decline rate, business decline rate, and complaint counts.</p>
+  <p>Everything else was a design decision about how those five are presented: who logs in, what they see first, what they can compare against, and how complaints are normalised so the biggest categories do not automatically look the worst.</p>
+
+  <h2>Principles</h2>
+  <ul>
+    <li><strong>Self-serve over reports on request.</strong> If a biller has to ask, the product has failed.</li>
+    <li><strong>Compare within a category, not across the network.</strong> A telecom and a university are not the same business, and pretending otherwise makes every benchmark misleading.</li>
+    <li><strong>Normalise before you rank.</strong> Raw complaint counts punish size. Complaints per transaction answer the question the biller actually has.</li>
+    <li><strong>Every metric names an owner.</strong> If nobody can act on a number, it does not belong on the dashboard.</li>
+  </ul>
+
+  <h2>The solution</h2>
+  <p>A self-serve dashboard where each biller's SPOC logs in and sees their own numbers: volume and value collected, their technical and business decline rates side by side, and their complaint load normalised per transaction. Benchmarks are drawn from within their own category, so the comparison is between peers rather than between a utility and a lender.</p>
+  <p>It was the first biller-facing analytics surface in the network's history. Before it, the answer to "how are my collections doing" was a support ticket.</p>
+
+  <h2>Key decisions</h2>
+  <div class="decision">
+    <h3>Split the decline rate, and defend the split</h3>
+    <p>This is the decision I argue hardest for. A single decline number is easier to build and useless in a meeting, because it starts an argument about responsibility. Splitting it tells every viewer whose move it is. That is the difference between a report and a routing mechanism, and it is why billers kept coming back.</p>
+  </div>
+  <div class="decision">
+    <h3>Benchmark inside the category</h3>
+    <p>Cross-network benchmarks would have been more impressive and less true. Mix differences between categories would make every comparison misleading, so each biller is measured against the shape of their own business.</p>
+  </div>
+  <div class="decision">
+    <h3>Normalise complaints per transaction</h3>
+    <p>Complaint counts reward being small. Per-transaction complaint rates let a biller see whether their service is actually getting worse, rather than whether they are big.</p>
+  </div>
+
+  <h2>Impact</h2>
+  <div class="impact">
+    <div><div class="n">150x</div><div class="l">Report downloads, from about 100 in month 1 to about 15,000 a month by month 12</div></div>
+    <div><div class="n">~50,000</div><div class="l">Monthly active users</div></div>
+    <div><div class="n">~30 min</div><div class="l">Average session length</div></div>
+  </div>
+  <p>Thirty minutes is the number I trust most. People do not sit in a dashboard for half an hour to admire it. They sit in it because they are working through a problem, category by category, and the product is letting them.</p>
+
+  <div class="csnote"><strong>What I can't put a number on.</strong> The adoption figures are aggregate network metrics. I do not have a measured reduction in support tickets or a revenue attribution for the dashboard, so neither appears here.</div>
+
+  <h2>Key takeaways</h2>
+  <ul class="takeaways">
+    <li>In a two-sided product, the most valuable design decision is often who owns which number.</li>
+    <li>Adoption of an analytics product is really a measure of whether the metrics were chosen well. Charts are cheap.</li>
+    <li>Benchmarks are a promise about fairness. Get the cohort wrong and the product loses trust faster than it gains users.</li>
+  </ul>
+
+</div>
+</article>
+
+<div class="csnav csend">
+  <a href="nps.html">&larr; The NPS launch</a>
+  <a class="primary" href="reconciliation.html">Next: reconciliation in 90 days &rarr;</a>
+</div>
+
+<footer class="wrap">
+  Ruturaj Sahasrabudhe &middot; Mumbai, India<br>
+  All client and platform material on this site is public, aggregate, or synthetic.
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>
